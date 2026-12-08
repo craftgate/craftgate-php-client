@@ -217,24 +217,6 @@ class PaymentAdapter extends BaseAdapter
         return $this->httpPost($path, $request);
     }
 
-    public function approvePaymentTransactions(array $request)
-    {
-        $path = "/payment/v1/payment-transactions/approve";
-        return $this->httpPost($path, $request);
-    }
-
-    public function disapprovePaymentTransactions(array $request)
-    {
-        $path = "/payment/v1/payment-transactions/disapprove";
-        return $this->httpPost($path, $request);
-    }
-
-    public function updatePaymentTransaction($paymentTransactionId, array $request)
-    {
-        $path = "/payment/v1/payment-transactions/" . $paymentTransactionId;
-        return $this->httpPut($path, $request);
-    }
-
     public function createApplePayMerchantSession(array $request)
     {
         $path = "/payment/v1/apple-pay/merchant-sessions";
@@ -309,6 +291,10 @@ class PaymentAdapter extends BaseAdapter
 
     public function is3DSecureCallbackVerified($threeDSecureCallbackKey, $params)
     {
+        if ($threeDSecureCallbackKey === null || !(is_array($params) || $params instanceof \ArrayAccess) || !isset($params["hash"]) || !is_string($params["hash"])) {
+            return false;
+        }
+
         $hash = $params["hash"];
         $hashString = $threeDSecureCallbackKey .
             "###" . $this->extractParam('status', $params) .
@@ -319,7 +305,8 @@ class PaymentAdapter extends BaseAdapter
             "###" . $this->extractParam('callbackStatus', $params);
 
         $hashed = Signature::generateHash($hashString);
-        return $hash == $hashed;
+        // Constant time comparison so the hash cannot be guessed by measuring response times.
+        return Signature::equals($hashed, $hash);
     }
 
     private function extractParam($key, $params)
