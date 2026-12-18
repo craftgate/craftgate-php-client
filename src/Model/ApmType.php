@@ -33,8 +33,6 @@ class ApmType
     const ALIPAY = "ALIPAY";
     const APPLEPAY = "APPLEPAY";
     const GOOGLEPAY = "GOOGLEPAY";
-    const HEPSIPAY_WALLET = "HEPSIPAY_WALLET";
-    const HEPSIPAY_SHOPPING_LOAN = "HEPSIPAY_SHOPPING_LOAN";
     const CHIPPIN = "CHIPPIN";
     const ISPAY = "ISPAY";
     const VODAFONE_DCB = "VODAFONE_DCB";
@@ -48,4 +46,10 @@ class ApmType
     const SETCARD = 'SETCARD';
     const SETCARD_GIFT = 'SETCARD_GIFT';
     const ALBARAKA = 'ALBARAKA';
+    const PAYGURU = 'PAYGURU';
+    const COMPAY_BNPL = 'COMPAY_BNPL';
+    const CECABANK_BIZUM = 'CECABANK_BIZUM';
+    const PAYLANDS_BIZUM = 'PAYLANDS_BIZUM';
+    const ISBANK_IDEAL = 'ISBANK_IDEAL';
+    const PAPEL = 'PAPEL';
 }
