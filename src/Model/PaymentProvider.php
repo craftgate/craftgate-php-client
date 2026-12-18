@@ -47,4 +47,10 @@ class PaymentProvider
     const BKM_EXPRESS = "BKM_EXPRESS";
     const ALBARAKA = "ALBARAKA";
     const OFFLINE = "OFFLINE";
+    const VODAFONE_DCB = "VODAFONE_DCB";
+    const PAYGURU = "PAYGURU";
+    const COMPAY_BNPL = "COMPAY_BNPL";
+    const CECABANK_BIZUM = "CECABANK_BIZUM";
+    const PAYLANDS_BIZUM = "PAYLANDS_BIZUM";
+    const ISBANK_IDEAL = "ISBANK_IDEAL";
 }

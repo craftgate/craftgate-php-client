@@ -48,4 +48,10 @@ class ApmType
     const SETCARD = 'SETCARD';
     const SETCARD_GIFT = 'SETCARD_GIFT';
     const ALBARAKA = 'ALBARAKA';
+    const PAYGURU = 'PAYGURU';
+    const COMPAY_BNPL = 'COMPAY_BNPL';
+    const CECABANK_BIZUM = 'CECABANK_BIZUM';
+    const PAYLANDS_BIZUM = 'PAYLANDS_BIZUM';
+    const ISBANK_IDEAL = 'ISBANK_IDEAL';
+    const PAPEL = 'PAPEL';
 }
