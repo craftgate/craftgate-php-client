@@ -33,8 +33,6 @@ class ApmType
     const ALIPAY = "ALIPAY";
     const APPLEPAY = "APPLEPAY";
     const GOOGLEPAY = "GOOGLEPAY";
-    const HEPSIPAY_WALLET = "HEPSIPAY_WALLET";
-    const HEPSIPAY_SHOPPING_LOAN = "HEPSIPAY_SHOPPING_LOAN";
     const CHIPPIN = "CHIPPIN";
     const ISPAY = "ISPAY";
     const VODAFONE_DCB = "VODAFONE_DCB";

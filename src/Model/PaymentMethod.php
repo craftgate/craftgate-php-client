@@ -28,7 +28,6 @@ class PaymentMethod
     const BIZUM = 'BIZUM';
     const PAYCELL_DCB = 'PAYCELL_DCB';
     const CECABANK_BIZUM = 'CECABANK_BIZUM';
-    const HEPSIPAY = 'HEPSIPAY';
     const GARANTI_PAY = 'GARANTI_PAY';
     const JUZDAN = 'JUZDAN';
     const YKB_WORLD_PAY = 'YKB_WORLD_PAY';

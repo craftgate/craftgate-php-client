@@ -31,7 +31,6 @@ class PaymentProvider
     const PAYPAL = "PAYPAL";
     const KLARNA = "KLARNA";
     const AFTERPAY = "AFTERPAY";
-    const HEPSIPAY = "HEPSIPAY";
     const MASLAK = "MASLAK";
     const TOM_FINANCE = "TOM_FINANCE";
     const ALFABANK = "ALFABANK";
