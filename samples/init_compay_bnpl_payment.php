@@ -43,5 +43,5 @@ $request = array(
 
 $response = SampleConfig::craftgate()->payment()->initBnplPayment($request);
 
-// Expected: paymentStatus WAITING and additionalAction WAIT_FOR_WEBHOOK
+// Expected: paymentStatus WAITING and additionalAction SHOW_HTML_CONTENT
 print_r($response);
