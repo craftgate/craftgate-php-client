@@ -1,0 +1,53 @@
+# Gitleaks configuration, used by .github/workflows/secret-scan.yml.
+#
+# There is no blanket rule for samples/ and unit-tests/: a real key pasted into a
+# sample to try it out is the most likely leak in this repository. A real key is
+# never added here; it is revoked.
+
+[extend]
+useDefault = true
+
+# The default rules look for an assignment ('apiKey' => '...'), so they miss keys
+# passed to a setter: $options->setApiKey('...').
+# Placeholders such as 'api-key' are too short to match.
+[[rules]]
+id = "craftgate-client-key"
+description = "API key or secret key passed to the Craftgate client"
+regex = '''->set(?:Api|Secret)Key\(\s*['"]([A-Za-z0-9+/=_-]{16,})['"]'''
+keywords = ["setapikey(", "setsecretkey("]
+
+# The default rules skip every value that contains "sandbox", and Craftgate sandbox
+# keys start with "sandbox-". This finds them wherever they are written.
+[[rules]]
+id = "craftgate-sandbox-key"
+description = "Craftgate sandbox API key or secret key"
+regex = '''\bsandbox-[A-Za-z0-9]{20,}'''
+keywords = ["sandbox-"]
+
+# These fields identify a stored card or a checkout, and are of no use without an
+# API key. Only these names, only as a UUID, and only in the samples and tests: an
+# apiKey or accessToken that happens to be a UUID is still reported.
+[[allowlists]]
+description = "Card and checkout tokens in the samples and tests"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+    '''^samples/''',
+    '''^unit-tests/''',
+    '''^README\.md$''',
+]
+regexTarget = "match"
+regexes = [
+    '''(?i)(?:^|[^a-z0-9_-])(?:token|callToken|bkmExpressPaymentToken|cardToken|providerCardToken|sourceCardToken|cardUserKey|sourceCardUserKey)['"]?\s*(?:=>|=|,)\s*['"]?[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}''',
+]
+
+[[allowlists]]
+description = "Sample values"
+regexes = [
+    # HookAdapterTest, verify_webhook
+    '''^Aoh7tReTybO6wOjBmOJFFsOR53SBojEp$''',
+    # HookAdapterTest
+    '''^0wRB5XqWJxwwPbn5Z9TcbHh8EGYFufSYTsRMB74N095=$''',
+    # IdempotencyTest
+    '''^idempotency-key-[0-9]$''',
+]
